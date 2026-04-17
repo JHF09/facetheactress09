@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face the Actress</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8), rgba(26, 26, 46, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="2"/><feDisplacementMap in="SourceGraphic" scale="80"/></filter></defs><rect width="1200" height="600" fill="%23000" filter="url(%23noise)"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .title {
+            font-size: 5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #ff6b9d, #c06c84, #6c5b7b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.3);
+            animation: glitch 3s infinite;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #b8a6c9;
+            font-style: italic;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 50px;
+            background: linear-gradient(45deg, #ff6b9d, #c06c84);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid #ff6b9d;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(45deg, #c06c84, #ff6b9d);
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Two Faces Section */
+        .two-faces {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            padding: 80px 0;
+            background: linear-gradient(90deg, #0f0f1e 0%, #1a1a2e 50%, #0f0f1e 100%);
+        }
+
+        .face-side {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .face-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 107, 157, 0.05) 2px,
+                rgba(255, 107, 157, 0.05) 4px
+            );
+            pointer-events: none;
+        }
+
+        .face-light {
+            background: linear-gradient(90deg, #1a1a2e 0%, #2d2d44 100%);
+            border-right: 3px solid #ff6b9d;
+        }
+
+        .face-dark {
+            background: linear-gradient(90deg, #0a0a14 0%, #1a1a2e 100%);
+            border-left: 3px solid #ff6b9d;
+        }
+
+        .face-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .face-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .face-light .face-title {
+            color: #ff6b9d;
+        }
+
+        .face-dark .face-title {
+            color: #c06c84;
+        }
+
+        .face-text {
+            font-size: 1rem;
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        /* Story Section */
+        .story {
+            padding: 100px 60px;
+            background: #0a0a0a;
+            border-top: 1px solid #ff6b9d;
+            border-bottom: 1px solid #ff6b9d;
+        }
+
+        .story-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .story-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff6b9d;
+        }
+
+        .story-chapter {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(26, 26, 46, 0.5);
+            border-left: 4px solid #c06c84;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .story-chapter:hover {
+            background: rgba(26, 26, 46, 0.8);
+            transform: translateX(10px);
+        }
+
+        .chapter-number {
+            font-size: 3rem;
+            color: #ff6b9d;
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-weight: bold;
+        }
+
+        .chapter-title {
+            font-size: 1.5rem;
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chapter-text {
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: #000;
+            border-top: 2px solid #ff6b9d;
+            color: #b8a6c9;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* Animations */
+        @keyframes glitch {
+            0%, 100% {
+                text-shadow: -2px 0 #ff6b9d, 2px 0 #c06c84, 0 0 30px rgba(255, 107, 157, 0.3);
+            }
+            50% {
+                text-shadow: 2px 0 #ff6b9d, -2px 0 #c06c84, 0 0 30px rgba(255, 107, 157, 0.3);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .two-faces {
+                grid-template-columns: 1fr;
+            }
+
+            .face-side {
+                border-right: none !important;
+                border-bottom: 3px solid #ff6b9d !important;
+                border-left: none !important;
+            }
+
+            .story {
+                padding: 60px 20px;
+            }
+
+            .story-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="title">FACE THE ACTRESS</h1>
+            <p class="subtitle">A Story of Two Faces, One Revenge</p>
+            <a href="#story" class="cta-button">Enter Her World</a>
+        </div>
+    </section>
+
+    <!-- Two Faces Section -->
+    <section class="two-faces">
+        <div class="face-side face-light">
+            <div class="face-content">
+                <h2 class="face-title">The Heroine</h2>
+                <p class="face-text">
+                    She sought truth in an industry of deception. An honest actress struggling against nepotism, corruption, and the broken system that demands moral compromise. 
+                    <br><br>
+                    Imprisoned by false accusations, her face marked by trauma—she was broken, but not defeated.
+                </p>
+            </div>
+        </div>
+        <div class="face-side face-dark">
+            <div class="face-content">
+                <h2 class="face-title">The Villain</h2>
+                <p class="face-text">
+                    She embraced the darkness. A mysterious old woman who played the villain so well that she became one. Instantly famous, vilified for love, hunted by the masses.
+                    <br><br>
+                    But villains know how to win. And this villain has only just begun.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story" id="story">
+        <div class="story-container">
+            <h2 class="story-title">Her Journey</h2>
+
+            <div class="story-chapter">
+                <span class="chapter-number">01</span>
+                <h3 class="chapter-title">The Dream</h3>
+                <p class="chapter-text">
+                    She wanted to be an actress. But she quickly learned that the industry demanded more than talent—it demanded compromise, connections, and a willingness to sell one's soul. Yet she refused. She tried to stay honest in a world built on lies.
+                </p>
+            </div>
+
+            <div class="story-chapter">
+                <span class="chapter-number">02</span>
+                <h3 class="chapter-title">The Fall</h3>
+                <p class="chapter-text">
+                    When her independent studio finally produced a masterpiece, the system struck back. A fabricated tax raid. A fake case. She was imprisoned, tortured—they tried to kill her. She survived, but at a cost. Her face, once her greatest asset, became her prison.
+                </p>
+            </div>
+
+            <div class="story-chapter">
+                <span class="chapter-number">03</span>
+                <h3 class="chapter-title">The Transformation</h3>
+                <p class="chapter-text">
+                    Growing older, she took a role as a mysterious villain—a character filled with power, cunning, and purpose. She won. The world suddenly knew her name. At 35, she found love with someone younger, pure, and true. But the world couldn't allow that. They destroyed what she loved.
+                </p>
+            </div>
+
+            <div class="story-chapter">
+                <span class="chapter-number">04</span>
+                <h3 class="chapter-title">The Revenge</h3>
+                <p class="chapter-text">
+                    Now, she walks with two faces—one the world sees, one she keeps hidden. Like her character, she plots. Like her villain, she wins. She is no longer bound by morality or the opinions of the masses. The line between character and reality blurs. The actress has become the role. And the revenge has only just begun.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>FACE THE ACTRESS</strong></p>
+        <p>A Novel of Duality, Corruption, and Revenge</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+</body>
+</html>
